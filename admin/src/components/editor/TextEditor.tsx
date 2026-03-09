@@ -22,6 +22,7 @@ const BASIC_TOOLBARS: ToolbarButtonsType[] = [
     "bold",
     "italic",
     "strikethrough",
+    "color",
     "link",
     "hardBreak",
 ];
