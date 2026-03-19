@@ -46,8 +46,6 @@ const ImageToolbar = forwardRef<
       aspectRatio: file.width && file.height ? `${file.width}/${file.height}` : null,
       srcset,
     } as any).run();
-
-    setMediaLibOpen(false);
   }, [editor]);
 
   return (
@@ -70,6 +68,7 @@ const ImageToolbar = forwardRef<
         isOpen={mediaLibOpen}
         onClose={() => setMediaLibOpen(false)}
         onSelect={handleMediaSelect}
+        multiple={true}
       />
     </>
   );
