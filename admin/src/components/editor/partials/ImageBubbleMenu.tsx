@@ -87,7 +87,9 @@ export const ImageBubbleMenu = () => {
         editor.chain().focus().updateAttributes('image', newAttrs).run();
     };
 
-    const handleMediaSelect = (file: MediaFile) => {
+    const handleMediaSelect = (files: MediaFile[]) => {
+        const file = files[0];
+        if (!file) return;
         let srcset = undefined;
         if (file.formats) {
             const sets = Object.keys(file.formats)

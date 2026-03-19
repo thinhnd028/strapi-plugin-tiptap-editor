@@ -18,34 +18,44 @@ const ImageToolbar = forwardRef<
   const { editor } = useEditorContext();
   const [mediaLibOpen, setMediaLibOpen] = useState(false);
 
-  const handleMediaSelect = useCallback((file: MediaFile) => {
-    if (!file) return;
+  const handleMediaSelect = useCallback((files: MediaFile[]) => {
+    if (!files || files.length === 0) return;
 
-    let srcset = undefined;
-    if (file.formats) {
-      const sets = Object.keys(file.formats)
-        .sort((a, b) => file.formats[a].width - file.formats[b].width)
-        .map(k => {
-          const f = file.formats[k];
-          const url = f.url.startsWith('http') ? f.url : `${window.strapi?.backendURL}${f.url}`;
-          return `${url} ${f.width}w`;
-        });
-      srcset = sets.join(', ');
-    }
+    let chain = editor.chain().focus();
 
-    editor.chain().focus().setImage({
-      src: file.url,
-      alt: file.alt,
-      title: file.name,
-      pixelWidth: file.width,
-      pixelHeight: file.height,
-      originalWidth: file.width,
-      originalHeight: file.height,
-      media_id: file.id,
-      width: "auto",
-      aspectRatio: file.width && file.height ? `${file.width}/${file.height}` : null,
-      srcset,
-    } as any).run();
+    files.forEach((file, index) => {
+      let srcset = undefined;
+      if (file.formats) {
+        const sets = Object.keys(file.formats)
+          .sort((a, b) => file.formats[a].width - file.formats[b].width)
+          .map(k => {
+            const f = file.formats[k];
+            const url = f.url.startsWith('http') ? f.url : `${window.strapi?.backendURL}${f.url}`;
+            return `${url} ${f.width}w`;
+          });
+        srcset = sets.join(', ');
+      }
+
+      chain = chain.setImage({
+        src: file.url,
+        alt: file.alt,
+        title: file.name,
+        pixelWidth: file.width,
+        pixelHeight: file.height,
+        originalWidth: file.width,
+        originalHeight: file.height,
+        media_id: file.id,
+        width: "auto",
+        aspectRatio: file.width && file.height ? `${file.width}/${file.height}` : null,
+        srcset,
+      } as any);
+
+      if (index < files.length - 1) {
+        chain = chain.createParagraphNear();
+      }
+    });
+
+    chain.run();
   }, [editor]);
 
   return (

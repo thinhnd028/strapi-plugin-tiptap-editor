@@ -22,7 +22,7 @@ export interface MediaFile {
 interface MediaLibraryModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSelect: (file: MediaFile) => void;
+  onSelect: (files: MediaFile[]) => void;
   multiple?: boolean;
 }
 
@@ -44,22 +44,19 @@ export const MediaLibraryModal = memo(({
 
     const selectedFiles = multiple ? files : [files[0]];
 
-    selectedFiles.forEach(file => {
-      const formattedFile: MediaFile = {
-        id: file.id,
-        url: file.url.startsWith('http') ? file.url : `${window.strapi?.backendURL}${file.url}`,
-        alt: file.alternativeText || file.name,
-        caption: file.caption || file.name,
-        name: file.name,
-        mime: file.mime,
-        width: file.width,
-        height: file.height,
-        formats: file.formats,
-      };
+    const formattedFiles: MediaFile[] = selectedFiles.map(file => ({
+      id: file.id,
+      url: file.url.startsWith('http') ? file.url : `${window.strapi?.backendURL}${file.url}`,
+      alt: file.alternativeText || file.name,
+      caption: file.caption || file.name,
+      name: file.name,
+      mime: file.mime,
+      width: file.width,
+      height: file.height,
+      formats: file.formats,
+    }));
 
-      onSelect(formattedFile);
-    });
-
+    onSelect(formattedFiles);
     onClose();
   }, [onSelect, onClose, multiple]);
 
