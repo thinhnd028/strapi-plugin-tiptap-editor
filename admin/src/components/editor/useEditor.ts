@@ -79,19 +79,24 @@ export const createExtensions = (): Extensions =>
     TextStyle,
   ] as Extensions;
 
+const ZERO_WIDTH_CHARS_REGEX = /[\u200B-\u200D\u2060\uFEFF]/g;
+
+const stripZeroWidth = (value: string): string =>
+  value.replace(ZERO_WIDTH_CHARS_REGEX, "");
+
 const getOutput = (
   editor: Editor,
   output: UseEditorOptions["output"],
 ): Content => {
   if (output === "html") {
-    return editor.getHTML();
+    return stripZeroWidth(editor.getHTML());
   }
 
   if (output === "json") {
     return editor.getJSON();
   }
 
-  return editor.getText();
+  return stripZeroWidth(editor.getText());
 };
 
 /**
