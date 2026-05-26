@@ -79,7 +79,7 @@ export const createExtensions = (): Extensions =>
     TextStyle,
   ] as Extensions;
 
-const ZERO_WIDTH_CHARS_REGEX = /[\u200B-\u200D\u2060\uFEFF]/g;
+const ZERO_WIDTH_CHARS_REGEX = /[\u200B\u2060\uFEFF]/g;
 
 const stripZeroWidth = (value: string): string =>
   value.replace(ZERO_WIDTH_CHARS_REGEX, "");
