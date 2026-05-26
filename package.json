@@ -92,8 +92,7 @@
     "styled-components": "^6.1.19"
   },
   "publishConfig": {
-    "registry": "https://registry.npmjs.org/",
-    "access": "public"
+    "registry": "https://npm.pkg.github.com/"
   },
   "strapi": {
     "kind": "plugin",
