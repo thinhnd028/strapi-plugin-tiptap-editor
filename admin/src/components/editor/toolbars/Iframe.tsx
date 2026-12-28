@@ -18,14 +18,14 @@ const PopoverContent = styled(Popover.Content)`
   padding: 12px;
 `;
 
-const FormGroup = styled.div`
+export const FormGroup = styled.div`
   display: flex;
   flex-direction: column;
   gap: 10px;
   margin-bottom: 6px;
 `;
 
-const Label = styled.label`
+export const Label = styled.label`
   font-size: 13px;
   font-weight: 500;
   color: ${(props) => props.theme.colors.neutral700};
@@ -43,14 +43,14 @@ const Input = styled.input`
   }
 `;
 
-const ButtonRow = styled.div`
+export const ButtonRow = styled.div`
   display: flex;
   justify-content: flex-end;
   margin-top: 8px;
   gap: 8px;
 `;
 
-const SmallButton = styled.button<{ variant?: "primary" | "ghost" }>`
+export const SmallButton = styled.button<{ variant?: "primary" | "ghost" }>`
   padding: 6px 12px;
   border-radius: 4px;
   font-size: 13px;

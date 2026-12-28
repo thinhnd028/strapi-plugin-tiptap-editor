@@ -17,6 +17,7 @@ import { ImageToolbar } from "../toolbars/Image";
 import { EmojiToolbar } from "../toolbars/Emoji";
 import { TableToolbar } from "../toolbars/Table";
 import { IframeToolbar } from "../toolbars/Iframe";
+import { HtmlToolbar } from "../toolbars/Html";
 import { UndoToolbar } from "../toolbars/Undo";
 import { RedoToolbar } from "../toolbars/Redo";
 import { SearchAndReplaceToolbar } from "../toolbars/SearchAndReplace";
@@ -49,6 +50,7 @@ const ToolbarDefinitions = {
   emoji: EmojiToolbar,
   table: TableToolbar,
   iframe: IframeToolbar,
+  html: HtmlToolbar,
   undo: UndoToolbar,
   redo: RedoToolbar,
   searchAndReplace: SearchAndReplaceToolbar,
