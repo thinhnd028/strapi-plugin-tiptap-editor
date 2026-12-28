@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 import Blockquote from "@tiptap/extension-blockquote";
 import Bold from "@tiptap/extension-bold";
@@ -100,6 +100,13 @@ const getOutput = (
 };
 
 /**
+ * Loads content that does not come from the user typing (initial or external value).
+ * Kept out of the undo history, otherwise "Undo" would wipe the loaded content.
+ */
+const loadContent = (editor: Editor, value: Content) =>
+  editor.chain().setMeta("addToHistory", false).setContent(value, false).run();
+
+/**
  * Hook to initialize and configure the Tiptap editor.
  * Handles value updates, throttling, and output formatting.
  */
@@ -115,7 +122,10 @@ export const useEditor = ({
   value,
   ...options
 }: UseEditorOptions) => {
+  const lastValueRef = useRef(value);
+
   const throttledSetValue = useDebounceCallback((v: Content) => {
+    lastValueRef.current = v;
     onUpdate?.(v);
   }, throttleDelay);
 
@@ -130,7 +140,7 @@ export const useEditor = ({
   const handleCreate = useCallback(
     (editor: Editor) => {
       if (value && editor.isEmpty) {
-        editor.commands.setContent(value);
+        loadContent(editor, value);
       }
     },
     [value],
@@ -160,6 +170,16 @@ export const useEditor = ({
     onCreate: ({ editor }) => handleCreate(editor),
     ...options,
   });
+
+  // Sync external value changes (e.g. form reset, version restore) into the editor.
+  useEffect(() => {
+    if (!editor || editor.isDestroyed || value === lastValueRef.current) return;
+    lastValueRef.current = value;
+    if (editor.isFocused || getOutput(editor, output) === value) return;
+    queueMicrotask(() => {
+      if (!editor.isDestroyed) loadContent(editor, value ?? "");
+    });
+  }, [editor, value, output]);
 
   return editor;
 };
