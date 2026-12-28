@@ -25,6 +25,7 @@ const BASIC_TOOLBARS: ToolbarButtonsType[] = [
     "color",
     "link",
     "hardBreak",
+    "html",
 ];
 
 function TextEditor({ toolbars = BASIC_TOOLBARS, ...restProps }: TextEditorProps) {

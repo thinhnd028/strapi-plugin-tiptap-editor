@@ -48,7 +48,7 @@ function ContentEditor({
         "image",
         "iframe",
         "emoji",
-        // "HTMLToolbar"
+        "html",
     ],
     extensions = [],
     ...restProps
